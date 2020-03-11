@@ -1,5 +1,5 @@
 # Project structure
-Document templates are defined in docgenerator/app/src/app/paper/paper.component.html
+Document templates are defined in ```docgenerator/app/src/app/paper/paper.component.html```
 
 # Switch between templates
 In order to render template ```*appRandomTemplate``` directive is used. This directive is used instead of standard ```[ngTemplateOutlet]```.
@@ -20,7 +20,7 @@ In order to render template ```*appRandomTemplate``` directive is used. This dir
 
 ## Definition
 
-Template is defined within <ng-template  #template-name></ng-template> tag. 
+Template is defined within ```<ng-template  #template-name></ng-template>``` tag. 
 
 ## Naming convention
 
