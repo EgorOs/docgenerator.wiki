@@ -40,11 +40,26 @@ random-{type_of_values}-{css_property}="{values_as_string}"
 2) **css_property** - any CSS property
 3) **values_as_string** - if type is **list** the string should contain comma separated values, if type is **interval** the string should look like "{min_value}:{max_value}{units}"
 
-### Examples
+### Labeling
+
+#### 1. Arbitrary text
+Should be written as a ```content``` attribute of ```<app-text>``` component, see examples below. This component will wrap every word in a ```<span class="token></span>```
+
+#### 2. Entities from database
+If you need to include some entity stored in database, use ```<app-entity endpoint="{server_endpoint}"></app-entity>```. This component will label the entity.
+
+#### 3. Label areas
+In order to label area just add ```class="{area_label}"``` to that element.
+
+List of available area labels:
+
+areas = ["body", "briefpost_header", "email_header", "doc_info", "footer", "logo", "reference_to", "reference_from", "signature", "email", "fax", "briefpost"]
+
+## Examples
 
 CSS properties of the template elements should be randomized where it makes sense:
 
-#### 1. Title block
+### 1. Title block, arbitrary text
 1) Random font-weight --> Rechnung | **Rechnung**
 2) Random text transformation --> Rechnung | RECHNUNG
 3) Random text align
@@ -64,4 +79,26 @@ CSS properties of the template elements should be randomized where it makes sens
     >
       <app-text content="Rechnung"></app-text>
     </div>
+```
+
+### 2. A paragraph with entity
+
+```
+    <div random-interval-font-size="16:20pt">
+      <app-text content="Für meine am "></app-text>
+      <app-entity endpoint="datetime"></app-entity>
+      <app-text
+        content=" in Auftrag gegebene Gutachtertätigkeit, werden folgende Kosten in Rechnung gestellt:">
+      </app-text>
+    </div>
+```
+
+### 3. Labeled area
+
+```
+    <app-contact class="reference_to"
+      random-list-float="left"
+      random-interval-margin-top="260:310px"
+    >
+    </app-contact>
 ```
